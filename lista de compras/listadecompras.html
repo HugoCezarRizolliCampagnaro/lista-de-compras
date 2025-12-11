@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .input-group {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        .input-group input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        .input-group button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #5cb85c;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+        }
+        .input-group button:hover {
+            background-color: #4cae4c;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+        li .actions {
+            display: flex;
+            gap: 5px;
+        }
+        li .actions button {
+            background-color: #f0ad4e;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        li .actions button.delete-btn {
+            background-color: #d9534f;
+        }
+        li .actions button:hover {
+            opacity: 0.8;
+        }
+        .clear-all-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background-color: #d9534f;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .clear-all-btn:hover {
+            background-color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Compras</h1>
+        <div class="input-group">
+            <input type="text" id="itemInput" placeholder="Adicionar novo item...">
+            <button onclick="addItem()">Adicionar</button>
+        </div>
+        <ul id="shoppingList">
+            <!-- Itens da lista serão adicionados aqui via JavaScript -->
+        </ul>
+        <button class="clear-all-btn" onclick="clearAllItems()">Limpar Tudo</button>
+    </div>
+
+    <script>
+        const itemInput = document.getElementById('itemInput');
+        const shoppingList = document.getElementById('shoppingList');
+
+        function addItem() {
+            const itemName = itemInput.value.trim();
+            if (itemName !== '') {
+                createListItem(itemName);
+                itemInput.value = '';
+                itemInput.focus();
+            }
+        }
+
+        function createListItem(name) {
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            span.textContent = name;
+            
+            const actionsDiv = document.createElement('div');
+            actionsDiv.classList.add('actions');
+
+            const editBtn = document.createElement('button');
+            editBtn.textContent = 'Editar';
+            editBtn.onclick = function() {
+                editItem(li, span);
+            };
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Excluir';
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.onclick = function() {
+                deleteItem(li);
+            };
+
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(deleteBtn);
+            li.appendChild(span);
+            li.appendChild(actionsDiv);
+            shoppingList.appendChild(li);
+        }
+
+        function editItem(li, span) {
+            const currentName = span.textContent;
+            const newName = prompt('Editar item:', currentName);
+            if (newName !== null && newName.trim() !== '') {
+                span.textContent = newName.trim();
+            }
+        }
+
+        function deleteItem(li) {
+            shoppingList.removeChild(li);
+        }
+
+        function clearAllItems() {
+            shoppingList.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
